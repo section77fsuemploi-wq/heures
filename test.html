@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yeaCZei/Z/BFBsRdvjZSQY+A5qbXdpDoAv5BeESVb+s='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+HU07YNs61wm9oUvFW4sIv+CbyUDJuwrzuLbHnkxblQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Heures 77, TEST</title>
 <!-- Fichier produit par outils/construire-entree.js à partir de src/html/page.html. Ne pas modifier à la main. -->
 <!-- Polices de la charte. Si le chargement échoue, Georgia et Segoe UI prennent le relais : la page reste lisible.
@@ -161,7 +161,7 @@
 // Tout ce que la page doit savoir se lit après le « # » : cette partie de l'adresse ne part jamais vers l'hébergeur.
 (function () {
   'use strict';
-  var EXEC = "https://script.google.com/macros/s/AKfycbwGIGtDPT4hZvmjWE4v0VTvr8CGE3DHLxsvrPaEQBEK-otXtV1BeVVDIhSSlu2EEZGK/exec", VERSION = "0.19.0", TEST = true;
+  var EXEC = "https://script.google.com/macros/s/AKfycbwGIGtDPT4hZvmjWE4v0VTvr8CGE3DHLxsvrPaEQBEK-otXtV1BeVVDIhSSlu2EEZGK/exec", VERSION = "0.19.1", TEST = true;
   var app = document.getElementById('app');
   function lire(texte) {
     var lu = Object.create(null);
@@ -1745,7 +1745,10 @@
         e.essai ? el('p', { classe: 'encadre info', texte: bandeauAvantDateEffet(e.dateEffet) }) : null
       ].concat(demandes, accompagnements, nouvelle, [
         el('div', { classe: 'suite' }, [
-          el('details', {}, [el('summary', { texte: 'Tes données' }), el('p', { texte: e.mention }), voir, sortie]),
+          // Version 0.19.1 : un paragraphe par entrée de mentionParagraphes ; devant un serveur d'avant, la mention d'un bloc.
+          el('details', {}, [el('summary', { texte: 'Tes données' })].concat(
+            (Array.isArray(e.mentionParagraphes) && e.mentionParagraphes.length ? e.mentionParagraphes : [e.mention])
+              .map(function (texte) { return el('p', { texte: texte }); }), [voir, sortie])),
           el('details', {}, [el('summary', { texte: 'Proposer une amélioration' }),
             el('label', { for: 'idee', texte: 'Ta proposition' }), aideIdee, idee, proposer, retourIdee])
         ])
@@ -1770,7 +1773,7 @@
   };
   var MOTIFS_GESTES = { R5: 'plus d\'heures reçues', fiche_desactivee: 'fiche désactivée', annee_close: 'année close', PRIORITES: 'priorités de la section', CHANTIER_CLOS: 'chantier fermé', DOUBLON: 'doublon', REPARTITION: 'heures d\'abord à qui en a reçu le moins', accueil: 'raison donnée à la personne', maintien: 'décision maintenue',
     R1: 'demande arrivée trop tard', R6: 'demande pas confirmée à temps', CIRCONSTANCE_EXCEPTIONNELLE: 'circonstance exceptionnelle',
-    DELAI_EMPLOYEUR_RESPECTE: 'délai de l\'employeur respecté', CONFIRMATION_TARDIVE: 'confirmation hors délai acceptée' };
+    DELAI_EMPLOYEUR_RESPECTE: 'délai de l\'employeur non dépassé à la levée', CONFIRMATION_TARDIVE: 'confirmation hors délai acceptée' };
   var ETATS_VISITE = { a_venir: 'à venir', attente_etat: 'en attente de l\'état de réalisation', faite: 'faite', pas_faite: 'pas faite' };
   function valeurReglage(cle, v) {
     if (v === null || v === undefined) return '';
